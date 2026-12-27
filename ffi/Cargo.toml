@@ -1,0 +1,13 @@
+[package]
+name = "gba-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "gba"
+crate-type = ["staticlib"]
+
+[dependencies]
+gba-core = { path = "../core" }
+serde_json = "1"

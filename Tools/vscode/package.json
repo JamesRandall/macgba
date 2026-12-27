@@ -1,0 +1,57 @@
+{
+  "name": "macgba-debug",
+  "displayName": "MacGba: Game Boy Advance debugger",
+  "description": "Debug Game Boy Advance programs on MacGba: breakpoints in your source, stepping forwards and backwards, registers, memory, disassembly and watchpoints.",
+  "version": "0.1.0",
+  "publisher": "AcornPlayground",
+  "license": "GPL-3.0-or-later",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Debuggers"],
+  "keywords": ["gba", "game boy advance", "arm", "thumb", "emulator"],
+  "main": "./extension.js",
+  "activationEvents": ["onDebugResolve:macgba", "onDebugDynamicConfigurations:macgba"],
+  "contributes": {
+    "configuration": {
+      "title": "MacGba",
+      "properties": {
+        "macgba.server": {
+          "type": "string",
+          "default": "",
+          "description": "Where macgba-mcp is. Leave it empty to use the one in MacGba, wherever the app is."
+        }
+      }
+    },
+    "breakpoints": [{ "language": "asm" }, { "language": "arm" }, { "language": "arm-asm" }, { "language": "gas" }, { "language": "c" }, { "language": "cpp" }],
+    "debuggers": [
+      {
+        "type": "macgba",
+        "label": "MacGba (Game Boy Advance)",
+        "configurationAttributes": {
+          "launch": {
+            "required": ["program"],
+            "properties": {
+              "program": { "type": "string", "description": "What to run: ARM and Thumb source for MacGba's own assembler, or a ROM or ELF file." },
+              "symbols": { "type": "string", "description": "For a ROM: the .elf it was made from (with your source lines, if it was built with -g), a .sym, or a linker's .map." },
+              "stopOnEntry": { "type": "boolean", "default": false, "description": "Stop at the program's first instruction." },
+              "window": { "type": "boolean", "default": true, "description": "Run in the MacGba window. Otherwise in a hidden console." }
+            }
+          },
+          "attach": {
+            "properties": {
+              "symbols": { "type": "string", "description": "An .elf, .sym or .map file to take names and lines from." },
+              "stopOnEntry": { "type": "boolean", "default": false, "description": "Stop as soon as it's attached." }
+            }
+          }
+        },
+        "initialConfigurations": [
+          { "type": "macgba", "request": "launch", "name": "Run on MacGba", "program": "${workspaceFolder}/main.s" }
+        ],
+        "configurationSnippets": [
+          { "label": "MacGba: Run ARM source", "body": { "type": "macgba", "request": "launch", "name": "Run on MacGba", "program": "^\"\\${workspaceFolder}/${1:main.s}\"" } },
+          { "label": "MacGba: Run a ROM, with symbols", "body": { "type": "macgba", "request": "launch", "name": "Run the ROM on MacGba", "program": "^\"\\${workspaceFolder}/${1:game.gba}\"", "symbols": "^\"\\${workspaceFolder}/${2:game.elf}\"" } },
+          { "label": "MacGba: Attach to the console in the window", "body": { "type": "macgba", "request": "attach", "name": "Attach to MacGba" } }
+        ]
+      }
+    ]
+  }
+}

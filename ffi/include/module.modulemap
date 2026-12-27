@@ -1,0 +1,5 @@
+module CGba {
+    header "gba.h"
+    link "gba"
+    export *
+}
