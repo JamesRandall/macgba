@@ -98,8 +98,6 @@ How it does on public tests:
 | [FuzzARM](https://github.com/DenSinH/FuzzARM) | 5 of 5 |
 | [NanoBoyAdvance's hw-test](https://github.com/nba-emu/hw-test), those that check themselves | 10 of 13, with 4 cases wrong between the other three |
 
-No commercial games have been tried yet, nor Nintendo's BIOS, and the sound hasn't been compared with a real console's.
-
 ## What it doesn't do yet
 
 - The link cable, so no games for more than one player, and no wireless adapter.
