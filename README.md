@@ -110,3 +110,11 @@ How it does on public tests:
 To the authors of the tests above, and to calc84maniac and zaydlang, who worked out what the processor's multiplier leaves in the carry flag. None of their code is in here. Licences are in `Licences/`.
 
 MacGba is free under the GPL, version 3 or later. Game Boy Advance is a trademark of Nintendo, which has nothing to do with this.
+
+## Licensing
+
+This project is publicly distributed under the GNU General Public License, version 3 or later.
+
+James Randall, as copyright holder, retains the right to distribute and license his original code under alternative terms, including incorporation into proprietary commercial products published under the Playable Things brand.
+
+Third-party components remain subject to their respective licences. This statement does not alter the rights granted to recipients under the GNU General Public License.
