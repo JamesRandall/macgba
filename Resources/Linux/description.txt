@@ -1,0 +1,5 @@
+Description: Game Boy Advance emulator
+ MacGba emulates the Game Boy Advance, with a BIOS of its own. It has a game
+ library, save states and rewind, an assembler, a debugger that steps
+ backwards, windows that look inside the hardware, and an MCP server for AI
+ agents (macgba-mcp).

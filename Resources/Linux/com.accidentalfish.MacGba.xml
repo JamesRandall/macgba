@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The files MacGba opens, for the desktop's file manager. (The ROMs' type is the desktop's own already, but for .agb and .mb.) -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-gba-rom">
+    <comment>Game Boy Advance ROM</comment>
+    <glob pattern="*.gba"/>
+    <glob pattern="*.agb"/>
+    <glob pattern="*.mb"/>
+  </mime-type>
+  <mime-type type="application/x-macgba-state">
+    <comment>MacGba save state</comment>
+    <generic-icon name="application-x-generic"/>
+    <glob pattern="*.macgbastate"/>
+  </mime-type>
+</mime-info>

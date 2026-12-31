@@ -1,7 +1,7 @@
 import Foundation
 import GbaAgent
 import GbaKit
-import SwiftUI
+import Observation
 
 /// What agents have done here.
 @MainActor @Observable
